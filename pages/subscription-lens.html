@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscription Marketing Lens — YogaWorks Playbook</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Subscription Marketing Lens</h1>
+  <p class="page-desc">A streaming subscription is fundamentally different from an ecommerce product. This page assembles the frameworks the field has converged on — from Reforge, Andrew Chen, a16z, and Nir Eyal — and applies them to YogaWorks. Use it to push back against any ecommerce-shaped thinking that creeps into the work.</p>
+</div>
+
+<div class="section">
+  <h2>Why Ecommerce Playbooks Don't Translate</h2>
+  <p>In ecommerce, the transaction is the goal. CAC is paid back at first purchase. ROAS is meaningful within a campaign window. A "winning" creative is one that drives a checkout today.</p>
+  <p>In a subscription product, the transaction is the start of the relationship. The revenue is recurring, the unit economics live over months and years, and the marketing job extends past acquisition into activation, habit, and retention. Andrew Chen's frame is the most direct: <em>"if you have high retention and no virality you will sustainably grow your user base over time, whereas if you have high virality and no retention you will not."</em> Acquisition without retention is a leaky bucket.</p>
+  <p>Three shifts in how we think:</p>
+  <ul>
+    <li><strong>Lifetime Value, not order value.</strong> A trial that converts and retains 14 months is worth dramatically more than one that retains 2. CAC alone tells us nothing.</li>
+    <li><strong>The cohort, not the campaign.</strong> A campaign's quality is judged by how the cohort it acquired behaves over time, not what it spent in week one.</li>
+    <li><strong>Activation, not just acquisition.</strong> The first week of usage determines whether the trial becomes a sub and whether the sub becomes a habit. Marketing's job extends into product onboarding.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>The Three Metrics That Govern This Business</h2>
+  <p>a16z and Reforge converge on the same set. We should be reporting on all three:</p>
+
+  <table>
+    <thead><tr><th>Metric</th><th>What it is</th><th>What "good" looks like</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="bold">LTV : CAC</td>
+        <td>Customer lifetime value divided by the cost to acquire that customer.</td>
+        <td><strong>3x or better within 5 years</strong> is the a16z benchmark for consumer subscriptions. Moving from 2x to 3x has been shown to nearly triple company valuation in their analysis of 60+ public consumer internet companies.</td>
+      </tr>
+      <tr>
+        <td class="bold">CAC Payback Period</td>
+        <td>How long it takes for a customer's cumulative revenue to repay their acquisition cost.</td>
+        <td><strong>Under 12 months</strong> for most consumer subscriptions. Longer than that and scaling requires constant fundraising.</td>
+      </tr>
+      <tr>
+        <td class="bold">Cohort Retention Curve</td>
+        <td>The percentage of an acquired cohort still active at month 1, 3, 6, 12. The shape matters more than any single point.</td>
+        <td>A healthy curve <strong>flattens</strong> (the "smile"). Andrew Chen cites <strong>&gt;65% annual retention</strong> for paying subscription users as one of the 10 markers of product/market fit. A curve that keeps falling is a leaky bucket.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note warn"><strong>For YogaWorks specifically:</strong> We don't have a 12-month cohort yet (the relaunch is the start). What we can do today is project LTV from the trial-to-paid rate (47–85%), an assumed monthly churn band (SVOD industry sits at 5–10% monthly; see Streaming Reality below), and the price mix between monthly and annual subscribers. That projection becomes the constraint on what we can pay for a trial. Build this model early — don't run paid at scale until it exists.</div>
+</div>
+
+<div class="section">
+  <h2>The Subscription Value Loop (Reforge)</h2>
+  <p>Reforge's framework for consumer subscriptions decomposes growth into three interconnected steps that must all work:</p>
+  <ol>
+    <li><strong>Value Creation</strong> — the product delivers on its core promise. For YogaWorks: a class library and live programming that helps a user actually practice yoga.</li>
+    <li><strong>Value Delivery</strong> — the user experiences that value, repeatedly, soon enough after signup that the habit forms.</li>
+    <li><strong>Value Capture</strong> — the business monetizes that value through the subscription charge.</li>
+  </ol>
+  <p>The order matters. A marketing engine that captures (charges the card) before the user experiences delivery (takes a class they like) churns at 14 days plus one. Marketing's role isn't just to get the trial — it's to set the user up to experience value in days 1–7.</p>
+</div>
+
+<div class="section">
+  <h2>Retention Is the Silent Killer</h2>
+  <p>Brian Balfour calls retention "the center of the growth engine." A marketer's instinct is to focus on top-of-funnel metrics because they're loud and measurable in days. Retention's effect is slower and compounds. Quoting Reforge: <em>"When thinking about growth as the maximization of user-weeks over time, focusing on retention has a much larger effect than topline growth."</em></p>
+  <p>The first week is where retention is made or lost. Andrew Chen: <em>"The best way to bend the retention curve is to target the first few days of usage, and in particular the first visit, so that users set themselves up for success."</em></p>
+  <p>For YogaWorks, this implies:</p>
+  <ul>
+    <li>The trial-to-paid CVR (already healthy at 47–85%) is downstream of how the user spends the first three days. If they never take a class, they won't convert and won't stick.</li>
+    <li>Welcome flows, recommended classes, and "what's your goal" onboarding are part of our marketing problem, even if engineering owns the surface.</li>
+    <li>Paid creative should presell a specific class, a specific instructor, or a specific outcome — not a generic library — so the user arrives with a first action already in mind.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Habit Formation — the Hooked Model (Nir Eyal)</h2>
+  <p>The standard model for habit-forming consumer products. Four stages the user cycles through:</p>
+  <table>
+    <thead><tr><th>Stage</th><th>What it is</th><th>YogaWorks application</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">Trigger</td><td>External (ad, push notification, email) or internal (boredom, stress, "I need to move today").</td><td>The right paid creative is itself an external trigger. The deeper goal is to graft on an internal trigger — "I'm stressed → I open YogaWorks" — which is the long game.</td></tr>
+      <tr><td class="bold">Action</td><td>The user does the thing. Has to be low-friction.</td><td>The "take a class" action needs to be 2–3 taps from the trigger. The longer the path, the worse the habit forms.</td></tr>
+      <tr><td class="bold">Variable Reward</td><td>Novelty activates dopamine. Predictable rewards are less sticky than variable ones.</td><td>Discovery: a class they didn't know they'd love. Live class community moments. Instructor personality variation. New content drops.</td></tr>
+      <tr><td class="bold">Investment</td><td>The user puts something in — saved classes, completed sessions, streak counts, profile data — that makes coming back more rewarding next time.</td><td>"Your progress," favorites, instructor follows, goal-setting at onboarding. Each is a small investment that increases the cost of switching to a competitor.</td></tr>
+    </tbody>
+  </table>
+  <p>Eyal's blunt line: <em>"if a habit isn't formed within the first week of use, you've likely lost your chance to keep these users over time."</em> The first seven days are the make-or-break window. Our paid media should pre-load the user for that window — what to do, when, and why.</p>
+</div>
+
+<div class="section">
+  <h2>The Streaming Reality (SVOD-Specific)</h2>
+  <p>Streaming subscriptions are not all created equal. Antenna and Deloitte research on the SVOD industry gives us the reference numbers:</p>
+  <ul>
+    <li><strong>Premium video SVOD churn is 5–10% monthly</strong> across most platforms. Netflix is the floor at ~2%.</li>
+    <li><strong>Music streaming runs ~2% monthly</strong>. The gap is structural: music is passive habit (chores, workouts, commute, no completion point), video has a completion trigger (finished the series → cancel).</li>
+    <li><strong>Yoga streaming is closer to music than video.</strong> A practice is recurring, not consumed-and-done. There is no "finished" — the user keeps practicing as long as the habit holds.</li>
+  </ul>
+  <p>This is good news. Yoga streaming sits in a structurally better retention category than the SVOD averages people quote. But that only holds if we treat it that way — if we acquire price-driven trialers who never form the habit, we end up with video-style churn instead of music-style retention.</p>
+
+  <h3>What SVOD operators have learned about reducing churn</h3>
+  <ul>
+    <li><strong>Bundling</strong> increases perceived value and creates multi-reason retention. Not directly available to YogaWorks today, but partnership channels (Optum) are an analog.</li>
+    <li><strong>Exclusive or live content</strong> drives appointment-viewing behavior. Live yoga classes are YogaWorks' analog to "live sports" in SVOD.</li>
+    <li><strong>Personalization</strong> of onboarding and recommendations is a documented retention lever.</li>
+    <li><strong>At-risk detection</strong> (declining sessions, no logins) gives a window to intervene with re-engagement creative or content surfacing.</li>
+    <li><strong>Win-back is real.</strong> Antenna research shows ~35% of canceled SVOD subscribers come back within 12 months. Winback campaigns are a paid media surface — not for relaunch, but on the roadmap.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Free Trial Mechanics — Where YogaWorks Sits</h2>
+  <p>The trial model is one of the most-studied surfaces in subscription marketing. Two flavors:</p>
+  <table>
+    <thead><tr><th>Model</th><th>How it works</th><th>Industry benchmarks (post-trial → paid)</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">Opt-in (no card)</td><td>User trials without a card. Has to actively sign up after the trial.</td><td><strong>4–6% good, 10–15% great.</strong> Recent industry data ~8.9%.</td></tr>
+      <tr><td class="bold">Opt-out (card required)</td><td>Card on file at trial start. Auto-charges unless canceled.</td><td><strong>25–35% good, 50–60% great.</strong> Recent industry data ~31.4%.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>YogaWorks runs opt-out.</strong> The credit-card gate is a feature, not a bug — it filters out casual browsers, and the trial-to-paid CVR we've measured (47–85% across weeks) sits in the "great" band by industry benchmarks. That is a real strength.</p>
+  <p>The implications for our funnel thinking:</p>
+  <ul>
+    <li><strong>Visit-to-trial will look low compared to opt-in benchmarks.</strong> That's structural — most opt-in funnels see 2–5% visit-to-trial because there's no card friction. Card-required trials run materially lower at the trial-start step. We're penalized at the top of funnel and rewarded at the bottom.</li>
+    <li><strong>Paying to drive visits to a card-required trial only works if the value proposition is clear before the user gets to the page.</strong> Creative does the heavy lifting; the page is the form.</li>
+    <li><strong>Lowering the card friction is a lever we have not pulled.</strong> Apple Pay / Google Pay defaults at checkout would reduce field friction without eliminating the commitment signal. Worth a test once the relaunch lands.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>The Channel-Model Fit Question</h2>
+  <p>Brian Balfour's Four Fits framework says you need fit between (1) market + product, (2) product + channel, (3) channel + model, and (4) model + market. For a subscription product, the channel-model fit question is the one most easily ignored.</p>
+  <p>What it asks: given how this business actually makes money (recurring subscription with a 14-day delayed first charge), is the channel suited to the unit economics?</p>
+  <ul>
+    <li><strong>Search advertising</strong> fits a subscription product well: high-intent users, the click cost is recovered over many months of subscription. Channel-model fit is strong.</li>
+    <li><strong>Meta paid</strong> fits if creative quality holds and LTV is high enough to absorb top-of-funnel CACs. Channel-model fit is workable but conditional.</li>
+    <li><strong>TikTok paid</strong> typically has a young, low-LTV audience and impulse-driven behavior — poor fit for a recurring habit product. Channel-model fit is weak; treat as organic only.</li>
+    <li><strong>YouTube</strong> has strong contextual relevance for yoga but high CPMs. Channel-model fit only emerges when LTV is high enough to amortize the spend across multi-month subscriptions.</li>
+  </ul>
+  <p>This is the academic version of why our channel mix looks the way it does.</p>
+</div>
+
+<div class="section">
+  <h2>How This Reshapes Our Day-to-Day</h2>
+  <ul>
+    <li><strong>Stop chasing CTR and surface-level CVR.</strong> A higher-CTR creative that brings in lower-LTV trialers is worse than a lower-CTR creative that brings in habit-forming subscribers.</li>
+    <li><strong>Build the LTV model early.</strong> Even directional. Without an LTV anchor, "is $20 CAC too high" is unanswerable.</li>
+    <li><strong>Report cohorts, not weeks.</strong> Weekly numbers tell us trial volume. Cohort numbers tell us if the business is real.</li>
+    <li><strong>Push for first-class onboarding data.</strong> Did the trialer take a class in days 1–3? That's our leading indicator for paid-sub conversion 14 days out.</li>
+    <li><strong>Treat winback as a paid surface eventually.</strong> 35% of churned SVOD subs return within a year, per Antenna. The list grows with every cancellation.</li>
+    <li><strong>Resist sale-led acquisition.</strong> The category-wide finding is that discount-led trial cohorts have systematically worse retention. We already learned this on the BFCM 2025 push.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Primary Sources</h2>
+  <p>The frameworks above are drawn from these primary sources. Read them in order if you're new to subscription thinking:</p>
+  <ul>
+    <li>Brian Balfour — <a href="https://brianbalfour.com/four-fits-growth-framework" target="_blank">Four Fits for $100M+ Growth</a> and <a href="https://www.reforge.com/blog/retention-engagement-growth-silent-killer" target="_blank">Why Retention Is The Silent Killer</a> (Reforge)</li>
+    <li>Reforge — <a href="https://www.reforge.com/blog/the-subscription-value-loop-how-to-scale-consumer-subscription-businesses" target="_blank">The Subscription Value Loop</a></li>
+    <li>Andrew Chen — <a href="https://andrewchen.com/retention-is-king/" target="_blank">Retention is King</a> and <a href="https://andrewchen.com/new-data-shows-why-losing-80-of-your-mobile-users-is-normal-and-that-the-best-apps-do-much-better/" target="_blank">Why Losing 80% of Mobile Users Is Normal</a></li>
+    <li>a16z — <a href="https://a16z.com/why-do-investors-care-so-much-about-ltvcac/" target="_blank">Why Investors Care So Much About LTV:CAC</a> and <a href="https://a16z.com/16-startup-metrics/" target="_blank">16 Startup Metrics</a></li>
+    <li>Nir Eyal — <a href="https://www.nirandfar.com/hooked/" target="_blank">Hooked: How to Build Habit-Forming Products</a> and the <a href="https://medium.com/googleplaydev/optimize-app-retention-with-the-hooked-model-a0781f8e5d29" target="_blank">Hooked Model app retention essay</a></li>
+    <li>Deloitte — <a href="https://www.deloitte.com/us/en/insights/industry/technology/digital-media-trends-consumption-habits-survey/2024/customization-and-personalization-lead-the-svod-revolution.html" target="_blank">SVOD churn &amp; consumption habits</a></li>
+  </ul>
+</div>
+
+<script src="../layout.js"></script>
+<script>initLayout('subscription-lens');</script>
+</body>
+</html>

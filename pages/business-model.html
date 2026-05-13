@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Model — YogaWorks Playbook</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Business Model</h1>
+  <p class="page-desc">What YogaWorks actually sells, how the money flows, and the platform reality that shapes every paid decision we make.</p>
+</div>
+
+<div class="section">
+  <h2>The Pivot in One Sentence</h2>
+  <p>YogaWorks is a 25-year-old brand that was a chain of physical yoga studios, was acquired out of bankruptcy by GoDigital Media Group in 2020/2021, and is now relaunching as a digital-first streaming subscription. The brick-and-mortar identity is being retired. The team is not trying to capitalize on legacy brand equity — Josh's stated frame is "this should be the first time a lot of people discover YogaWorks as a digital-first business."</p>
+</div>
+
+<div class="section">
+  <h2>The Product</h2>
+  <p>A subscription streaming platform offering on-demand and live yoga classes across modalities (Vinyasa, Ashtanga, Pilates, Chair/Gentle, and more). The library is the asset. New content is being produced under a head of content hired from Peloton, with the production model shifting toward modern, mobile-first formats and shorter classes alongside the existing 60–75 minute sessions.</p>
+</div>
+
+<div class="section">
+  <h2>Pricing and the Free Trial</h2>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-label">Monthly</div><div class="kpi-value">$29.99</div></div>
+    <div class="kpi-card"><div class="kpi-label">Annual</div><div class="kpi-value">$179.40</div></div>
+    <div class="kpi-card"><div class="kpi-label">Free Trial</div><div class="kpi-value">14 days</div></div>
+  </div>
+  <p>Pricing was reset March 1. The free trial requires a credit card at signup. That credit card requirement is load-bearing for the conversion economics: the customer is committed once they hand over a card, and trial-to-paid conversion is consequently high (see Funnel &amp; Tracking). It also means top-of-funnel CVR will always look lower than benchmarks that don't require a card upfront.</p>
+  <div class="note">Sticker shock on the annual price is a known friction point. Annie flagged the $179.40 annual default as potentially intimidating. Defaulting the UI to monthly, or testing a discounted entry month, is on the table as a checkout experiment — Vimeo offers promo codes that can be auto-applied via link. None of this is committed; it's the kind of test we will run if visit-to-checkout doesn't improve after the new landing page goes live.</div>
+</div>
+
+<div class="section">
+  <h2>The Platform: Vimeo OTT (and what that means for us)</h2>
+  <p>The product is built on Vimeo OTT. We do not own the checkout experience — it is Vimeo's hosted page at <code>app.yogaworks.com</code>. Vimeo controls when/how it changes. Their team is planning checkout improvements later in the year, but the team is beholden to Vimeo's roadmap. Any "redesign the checkout" idea has to be filtered through "what will Vimeo actually let us change."</p>
+  <p>Vimeo OTT is the source of truth for subscription state. A free trial becomes a paid subscriber when Vimeo's server charges the card on day 14. That charge happens in the background; the user does not take a second action. This is the source of the 14-day attribution lag.</p>
+</div>
+
+<div class="section">
+  <h2>The Device Ecosystem</h2>
+  <p>Customers can sign up through multiple surfaces. Each has its own signup flow and its own data path:</p>
+  <table>
+    <thead><tr><th>Surface</th><th>How it's powered</th><th>Where the data lives</th></tr></thead>
+    <tbody>
+      <tr><td>Web (<code>app.yogaworks.com</code>)</td><td>Vimeo OTT hosted</td><td>Vimeo Subscribers report → "Web" platform; GA4 events fire here</td></tr>
+      <tr><td>iOS / Android apps</td><td>VidApp</td><td>Vimeo Subscribers report → "API" platform; status in VidApp dashboard</td></tr>
+      <tr><td>Apple TV, Fire TV, Roku</td><td>Vimeo native</td><td>Vimeo Subscribers report (centralized with web)</td></tr>
+    </tbody>
+  </table>
+  <div class="note warn"><strong>Paid traffic only goes to web.</strong> All paid spend drives to <code>yogaworks.com</code> and converts at <code>app.yogaworks.com</code>. Native-app signups are roughly &lt;5% of total and are not in the paid attribution path. App ad campaigns (Google App, etc.) are out of scope until the web experience is optimized.</div>
+</div>
+
+<div class="section">
+  <h2>The Optum Partnership (Important Confounder)</h2>
+  <p>YogaWorks has a B2B partnership with Optum Fitness that delivers subscribers through a completely separate signup flow — they land on <code>/optum-fitness-offering/</code> and never see the standard checkout. They appear in the Vimeo Subscribers report (inflating gained-subscriber counts vs. paid-driven trials) and they appear in GA4 sessions (inflating the denominator on sitewide visit-to-checkout CVR).</p>
+  <div class="note red"><strong>Rule:</strong> When measuring paid funnel health or computing sitewide CVR benchmarks, exclude <code>/optum-fitness-offering/</code> from the page path. Annie flagged this in March; the GA4 funnel exploration already has a tab that filters it out.</div>
+</div>
+
+<div class="section">
+  <h2>The Corporate Structure</h2>
+  <p>YogaWorks is a portfolio company of <strong>GoDigital Media Group</strong>. Josh became fractional CEO in mid-2025 and was made full CEO around March 2026 (signature moved from <code>vinohead.co</code> to <code>godigitalmg.com</code>, then to <code>yogaworks.com</code>). GoDigital owns multiple subsidiaries; shared functions like dev/IT (Tien, Billy) and design (Juliana) sit at the GoDigital level. Slack lives on the GoDigital workspace (<code>gdmg.slack.com</code>).</p>
+  <p>Practically: requests for engineering, asset management, and platform access often have to route through GoDigital staff, not direct YW employees. That's why early-account access took weeks — multiple people across two companies had to grant it.</p>
+</div>
+
+<div class="section">
+  <h2>What's Changing</h2>
+  <ul>
+    <li><strong>Brand rebuild</strong> — new logo system, typography, color, photography direction. Pact is the creative agency of record. Brand assets are licensed photography (Stills.com) plus eventual UGC-style video from instructor partnerships.</li>
+    <li><strong>New content pipeline</strong> — new instructors being onboarded, classes being shot remotely against white backdrops in a Peloton-style production model.</li>
+    <li><strong>New landing page</strong> — single-scroll, distilled to one CTA (Start Free Trial), replacing the older multi-page studio-era site.</li>
+    <li><strong>App/platform refresh</strong> — Vimeo platform skins (splash screens, login pages, TV apps) are being updated to the new brand. This is where Luis's resizing capacity is deployed.</li>
+  </ul>
+</div>
+
+<script src="../layout.js"></script>
+<script>initLayout('business-model');</script>
+</body>
+</html>

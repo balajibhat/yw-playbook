@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roles & Contacts — YogaWorks Playbook</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Roles &amp; Contacts</h1>
+  <p class="page-desc">Who's who, who owns what, and the unwritten comm flow.</p>
+</div>
+
+<div class="section">
+  <h2>YogaWorks Side</h2>
+  <table>
+    <thead><tr><th>Person</th><th>Role</th><th>What they own for us</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="bold">Josh Entman</td>
+        <td>CEO, YogaWorks</td>
+        <td>The decision-maker. Originally fractional CEO via VINOHEAD, now full CEO under GoDigital. Sets brand direction, unlocks budget, and is the escalation path. Has the right instinct: he wants every interaction tracked from discovery to conversion, and he is comfortable holding spend until the funnel is right.</td>
+      </tr>
+      <tr>
+        <td class="bold">Lydia Kim</td>
+        <td>VP Strategy &amp; Ops</td>
+        <td><strong>Primary day-to-day POC for paid media as of mid-April 2026.</strong> Leading the cross-functional relaunch. Marketing/ops generalist with agency + in-house experience across CPG, beauty, retail, tech. Process-oriented — runs briefs, workback schedules, and creative trackers. Strong opinions: skew younger, no legacy customer retargeting, retargeting only off net-new site visitors.</td>
+      </tr>
+      <tr>
+        <td class="bold">Annie Lee</td>
+        <td>Head of Product</td>
+        <td>The institutional knowledge keeper for the Vimeo OTT setup, partnership flows (Optum), customer data, and historical context. Helpful and detail-oriented. Loop her in on tracking questions, funnel hypotheses, and anything touching the checkout experience. She can also open Vimeo support tickets if needed.</td>
+      </tr>
+      <tr>
+        <td class="bold">Juliana Meneses (Robayo)</td>
+        <td>Design / Brand Asset Lead (GoDigital)</td>
+        <td>Owns the brand asset library and creative agency liaison. Send brand asset requests (fonts, logos, photography licenses) through her.</td>
+      </tr>
+      <tr>
+        <td class="bold">Tien Mai</td>
+        <td>Full-stack Developer (YW)</td>
+        <td>Engineering POC. Granted us Vimeo, Segment, GA4, GTM access. Good to know if we need a developer to wire something up on the YW side (though Simon usually handles tracking work directly).</td>
+      </tr>
+      <tr>
+        <td class="bold">Billy Yost</td>
+        <td>VP of IT (YW)</td>
+        <td>IT/access escalation. Knows the Vimeo reports cold — he's the one who clarified the Total vs. Gained distinction. Loop in for access issues or Vimeo report questions Annie can't answer.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Red Krypton Side</h2>
+  <table>
+    <thead><tr><th>Person</th><th>Lane</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="bold">Balaji Bhat</td>
+        <td>Account lead / strategy</td>
+        <td>Primary relationship owner. Runs weekly updates to Josh, owns the strategic narrative. Reports to Dan internally.</td>
+      </tr>
+      <tr>
+        <td class="bold">Matthew Feldman</td>
+        <td>Strategy + data partner</td>
+        <td>Co-lead. Pairs with Balaji on planning. Comfortable digging into Vimeo / Meta / Google data first-pass when diagnosing issues.</td>
+      </tr>
+      <tr>
+        <td class="bold">Simon Corcos</td>
+        <td>Director of Engineering — tracking, dashboards</td>
+        <td>Built the Free Trial event setup, the <code>free_trial_converted</code> event, the Hex funnel dashboard, and the Lovable BI dashboard. Source of truth for "is the tracking actually firing." Bring him to any technical discussion with Annie or Tien.</td>
+      </tr>
+      <tr>
+        <td class="bold">Jackie Fleming</td>
+        <td>Creative / campaign coordination (CDE)</td>
+        <td>Owns weekly funnel report maintenance and creative coordination with Luis. Lydia's counterpart on briefs.</td>
+      </tr>
+      <tr>
+        <td class="bold">Luis Mesinas</td>
+        <td>Designer</td>
+        <td>Paid ad asset creation + Vimeo platform asset resizing (splash screens, TV app skins, transactional email backgrounds). Limited weekly capacity — protect it for the highest-leverage work (paid creative volume + dependencies blocking engineering).</td>
+      </tr>
+      <tr>
+        <td class="bold">Dan Weinberg</td>
+        <td>RK founder</td>
+        <td>Originated the relationship (long-standing friendship with Josh). Stays mostly hands-off on day-to-day; good to loop in if the relationship needs reinforcement.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>How Comms Actually Flow</h2>
+  <ul>
+    <li><strong>Slack</strong> is the day-to-day channel, hosted on GoDigital's workspace (<code>gdmg.slack.com</code>). Lydia is now active there.</li>
+    <li><strong>Email</strong> is used for weekly summaries, formal proposals, and anything Josh needs to act on (he reads but doesn't always reply to Slack). Always cc Annie on tracking-related threads.</li>
+    <li><strong>Calls</strong> are scheduled through Lydia. She runs the cadence and the agenda format. Tuesday afternoons (ET) have been a frequent slot.</li>
+    <li><strong>Briefs</strong> live in Google Docs that Lydia owns. External sharing restrictions are strict on YW Drive — request access from <code>@yogaworks.com</code> emails; <code>@redkrypton.com</code> doesn't always work without IT involvement.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Other Partners in the Picture</h2>
+  <ul>
+    <li><strong>Pact</strong> — creative agency of record, owns brand identity work and the bulk of paid ad creative for relaunch. We are not Pact; Luis fills the gaps Pact doesn't cover.</li>
+    <li><strong>Optum Fitness</strong> — B2B partnership that brings subscribers through their own flow. Not a marketing partner for us, but their traffic shows up in our denominators.</li>
+    <li><strong>VidApp</strong> — vendor that hosts the iOS/Android apps. Not directly in our path but their reporting is the source of truth for mobile-app signups.</li>
+    <li><strong>Vimeo / Vimeo OTT</strong> — platform vendor. Their support can be looped in via Annie if there's a checkout or tracking issue we can't resolve ourselves.</li>
+  </ul>
+</div>
+
+<script src="../layout.js"></script>
+<script>initLayout('team');</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lessons Learned — YogaWorks Playbook</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Lessons Learned</h1>
+  <p class="page-desc">What the Dec 2025 – Mar 2026 first pass taught us. These are the things we would not figure out a second time and the rules we now operate by.</p>
+</div>
+
+<div class="section">
+  <h2>1. Two similarly named events can derail a month</h2>
+  <p>For most of January 2026, Google Search was being optimized toward an event with a name that looked correct but wasn't fully aligned with the actual Free Trial action. It was caught Feb 16 and corrected. Twelve "free trials" we'd been counting against were not the real event.</p>
+  <div class="note red"><strong>Rule:</strong> Before any optimization change, verify the conversion event ID with Simon. Don't trust the event name; trust the trigger logic in GTM.</div>
+</div>
+
+<div class="section">
+  <h2>2. The funnel breaks before checkout, not at checkout</h2>
+  <p>The initial hypothesis (driven by anecdotal frustration) was that the Vimeo checkout was killing conversions. The GA4 funnel exploration showed the opposite: site-to-checkout is 2–4%, checkout-to-trial is around 50%, and trial-to-paid is 47–85%. The narrow gate is the first step.</p>
+  <div class="note">Checkout-side tests (monthly default, promo pricing, Apple/Google Pay) are still worth running, but they are not the primary lever. The landing experience and the ad-to-page cohesion are.</div>
+</div>
+
+<div class="section">
+  <h2>3. Optum partnership traffic inflates the denominator</h2>
+  <p>A meaningful share of GA4 sessions arrives on <code>/optum-fitness-offering/</code> and never sees the standard checkout. Sitewide visit-to-checkout looks worse than reality. Annie flagged this in March; the GA4 funnel exploration has a page-path filter tab for it.</p>
+  <div class="note red"><strong>Rule:</strong> Always exclude <code>/optum-fitness-offering/</code> when computing paid-funnel benchmarks or sitewide CVR.</div>
+</div>
+
+<div class="section">
+  <h2>4. GA4 cannot stitch the 14-day server-side charge to a channel</h2>
+  <p>The paid subscription event fires on Vimeo's servers when the card is charged on day 14. It's not a browser event, so GA4 can't tie it back to the original ad click via session attribution. We had to build the parallel paid-sub reporting <em>within</em> Meta and Google Ads, and reconcile separately in the Lovable dashboard.</p>
+  <div class="note">If a client asks for "channel-to-paid-sub" in GA4, the answer is "not possible architecturally — here's what we use instead."</div>
+</div>
+
+<div class="section">
+  <h2>5. GA4 under-reports Meta by 40–60%</h2>
+  <p>iOS 14+ ATT and ad blockers cause GA4 to miss a large share of Meta-attributed conversions. For Meta performance specifically, Meta Ads Manager is the source of truth, not GA4.</p>
+</div>
+
+<div class="section">
+  <h2>6. Vimeo Subscribers report defaults are misleading</h2>
+  <p>The default view is <strong>Total</strong> — active trials on a given day. When you sum across days you double-count, because the same trial appears every day it's active. <strong>Gained</strong> is what you want for daily acquisition. Billy from YW clarified this in December; it had caused early reconciliation errors.</p>
+</div>
+
+<div class="section">
+  <h2>7. Native-app signups aren't in the paid attribution path</h2>
+  <p>iOS and Android signups appear under "API Platform" in the Vimeo Subscribers report — not "Web." All paid traffic drives to web. Mobile signups are roughly 5% of total. We don't apportion paid credit to mobile; we just exclude them from paid-funnel math.</p>
+</div>
+
+<div class="section">
+  <h2>8. The team is multi-company, and access takes time</h2>
+  <p>YogaWorks runs inside GoDigital Media Group. Engineering (Tien), IT (Billy), and design (Juliana) sit at the GoDigital level. Access requests routinely take days to weeks to clear all required parties. Front-load the access ask and document who has what.</p>
+</div>
+
+<div class="section">
+  <h2>9. Don't run paid when there's no creative to run</h2>
+  <p>February's Meta test used static creative against a pre-rebrand landing page. It generated low-quality signal and burned the algorithm's learning phase. The right move would have been to pause Meta until the new brand assets were ready — which is exactly what we ended up doing in early March.</p>
+  <div class="note warn"><strong>Rule:</strong> If the creative isn't ready, the budget isn't ready. Pausing is a better signal investment than running placeholders.</div>
+</div>
+
+<div class="section">
+  <h2>10. Discount-led acquisition attracted the wrong audience</h2>
+  <p>The BFCM "40% off — lowest price ever" push in late 2025 attracted price-driven traffic. The trial economics looked okay in raw volume but the subscribers churned. The relaunch direction has explicitly moved away from sale messaging as the lead. Value-led creative is the default; promotional pricing is reserved for seasonal moments where it makes sense thematically.</p>
+</div>
+
+<div class="section">
+  <h2>11. UTMs are not gospel — verify directly when in doubt</h2>
+  <p>Annie ran a test in early 2026 where she clicked an Instagram ad, signed up, and watched for her own record in Vimeo. The campaign ID didn't always propagate as expected, especially for view-through and cross-device behavior. UTMs cover the clearly-clicked path well; for everything else, use platform-side data and accept that 100% deterministic attribution doesn't exist.</p>
+</div>
+
+<div class="section">
+  <h2>12. Josh prefers conviction over options</h2>
+  <p>Josh has been explicit several times: he wants the agency to bring a recommendation, not a menu. "Tell me what we should do, with conviction, or that we'll learn fast and pivot." Vague dashboards and pros/cons lists slow him down. Lead with the call.</p>
+</div>
+
+<script src="../layout.js"></script>
+<script>initLayout('lessons-learned');</script>
+</body>
+</html>

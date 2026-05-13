@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funnel & Tracking — YogaWorks Playbook</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Funnel &amp; Tracking</h1>
+  <p class="page-desc">What's actually broken in the funnel (it's not what you'd guess), what we can and cannot measure, and the infrastructure that holds it all together.</p>
+</div>
+
+<div class="section">
+  <h2>The Big Finding</h2>
+  <div class="note red"><strong>The funnel breaks at step one, not at checkout.</strong> Only 2–4% of site visitors reach the checkout page. Once they reach checkout, ~50% start a trial. Once they trial, 47–85% convert to paid. The visit-to-checkout step is where 96% of the funnel dies, consistently, every week. Checkout optimizations (monthly default, promo pricing, Apple/Google Pay) will help at the margin. The primary lever is increasing the number of visitors who click "Start Free Trial" on the landing page.</div>
+</div>
+
+<div class="section">
+  <h2>How We Read the Data Today</h2>
+  <p>Three sources of truth, used together:</p>
+  <table>
+    <thead><tr><th>Question</th><th>Source</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>"How many free trials did Meta drive?"</td><td>Meta Ads Manager</td><td>GA4 under-reports Meta 40–60% due to iOS 14+ ATT. Meta's own pixel + CAPI is closer to truth.</td></tr>
+      <tr><td>"How many free trials did Google Search drive?"</td><td>Google Ads (with offline import for paid sub)</td><td>Search clicks are well-attributed in GA4; Google Ads itself is the cleanest view.</td></tr>
+      <tr><td>"How many free trials sitewide, by channel?"</td><td>GA4 Funnel Exploration</td><td>Daily-updating funnel with All/Paid/Organic tabs and page-path segmentation.</td></tr>
+      <tr><td>"How many trials → paid?"</td><td>Vimeo Subscribers report (Gained filter) + Lovable dashboard</td><td>Vimeo is the source of truth for the actual revenue event. The dashboard reconciles GA4 + Vimeo so paid subs are visible alongside trial counts.</td></tr>
+      <tr><td>"Did this specific paid click become a paid sub?"</td><td>Within Meta / Google Ads</td><td>Free Trial + Paid Subscription events are set up in both platforms. GA4 cannot stitch the 14-day server-side charge back to a channel.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>The Tracking Stack</h2>
+  <p>The plumbing that makes the above work:</p>
+  <ul>
+    <li><strong>GTM</strong> fires GA4 events on the site, including the Vimeo-hosted checkout page. Free Trial event = Reached Checkout + Start Subscription form submission.</li>
+    <li><strong>Segment</strong> is the CDP. Was paid for but unused before our engagement; now active.</li>
+    <li><strong>Snowflake + Streamlit</strong> is the in-house data warehouse stack YW's GoDigital team is building. We don't depend on it; we have parallel paths.</li>
+    <li><strong>Simon's <code>free_trial_converted</code> event</strong> — a custom event that fires when a trial converts to a paying subscription (Vimeo server-side). Connects the dot GA4 couldn't on its own. Live since Feb 7, 2026.</li>
+    <li><strong>Lovable dashboard</strong> — Simon's BI layer that reconciles GA4 + Vimeo and breaks down funnel CVRs by landing page and path. <a href="https://yogaworks-bi-dashboard.lovable.app/" target="_blank">yogaworks-bi-dashboard.lovable.app</a></li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>Things That Confound the Numbers</h2>
+
+  <h3>1. The Optum Partnership</h3>
+  <p>Optum users land on a dedicated page (<code>/optum-fitness-offering/</code>) and never see the standard checkout. They show up in GA4 sessions and in Vimeo gained-subscriber counts but contribute zero to our paid-funnel signal. The 2–4% sitewide visit-to-checkout rate looks worse than it is for paid traffic because Optum sessions are in the denominator.</p>
+  <div class="note">Always filter <code>/optum-fitness-offering/</code> out of page path when computing paid-funnel benchmarks. The GA4 exploration has a tab that does this.</div>
+
+  <h3>2. Native-App Signups</h3>
+  <p>About 5% of subscribers sign up through iOS/Android. Those subs show up under "API" platform in Vimeo. Web-only paid attribution can't see them, but they're a small fraction so we typically don't apportion paid credit to mobile.</p>
+
+  <h3>3. Vimeo Total vs. Gained</h3>
+  <p>The Vimeo Subscribers report defaults to <strong>Total</strong>, which is the count of <em>active</em> trials/subs on each day. <strong>Gained</strong> is the count of new ones started that day. Use Gained when counting daily acquisition. Billy from YW confirmed this in December — it was a source of early confusion.</p>
+
+  <h3>4. The 14-Day Lag</h3>
+  <p>Trial-to-paid is a server-side event 14 days after trial start. Three operational consequences:</p>
+  <ul>
+    <li>You cannot evaluate paid-sub efficacy of an ad until ~2 weeks after spend.</li>
+    <li>Spend ramps need 2-week observation windows before scaling.</li>
+    <li>Week-over-week paid sub deltas always trail trial deltas by 14 days. Don't panic on missing paid subs in the first 2 weeks of a launch — they're in the pipeline.</li>
+  </ul>
+
+  <h3>5. UTM Parameters in the Wild</h3>
+  <p>UTMs persist cleanly through search clicks. For Meta/Instagram, organic browse-then-direct behavior breaks the chain (user sees ad, opens fresh browser, types URL). Vimeo also offers its own campaign ID parameter that we append on top of UTM — this is what Annie watches in the customer database to confirm paid attribution end-to-end.</p>
+</div>
+
+<div class="section">
+  <h2>What "Good" Looks Like for Tracking</h2>
+  <p>The standard we hold ourselves to before scaling spend:</p>
+  <ol>
+    <li>Free Trial event firing correctly in GA4, Google Ads, and Meta — verified against a test click.</li>
+    <li><code>free_trial_converted</code> event firing in GA4 for trials that converted server-side — verified against Vimeo customer records.</li>
+    <li>The Lovable dashboard reconciling within reasonable tolerance to Vimeo's Gained Subscribers number.</li>
+    <li>Page-path segmentation in GA4 cleanly excludes Optum.</li>
+  </ol>
+  <p>If any of these is broken, we run small "test traffic" budgets only. We do not scale spend on broken signal.</p>
+</div>
+
+<script src="../layout.js"></script>
+<script>initLayout('funnel-tracking');</script>
+</body>
+</html>

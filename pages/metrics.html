@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metrics & Glossary — YogaWorks Playbook</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Metrics &amp; Glossary</h1>
+  <p class="page-desc">Definitions matter on this account. We learned the hard way that two similarly named events can derail a month of optimization. Use this as your first stop if a term is unclear.</p>
+</div>
+
+<div class="section">
+  <h2>The Funnel, Step by Step</h2>
+  <table>
+    <thead><tr><th>Step</th><th>Definition</th><th>Where it fires</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="bold">Impression / Click</td>
+        <td>Ad served and clicked. Traffic lands on a page on <code>yogaworks.com</code>.</td>
+        <td>Meta Ads Manager, Google Ads, GA4</td>
+      </tr>
+      <tr>
+        <td class="bold">Reached Checkout</td>
+        <td>User reaches the Vimeo-hosted checkout page at <code>app.yogaworks.com</code>. Currently the funnel's narrowest gate — only 2–4% of visitors get here.</td>
+        <td>GA4 page_view event</td>
+      </tr>
+      <tr>
+        <td class="bold">Free Trial (Trial Started)</td>
+        <td>User completes the form, enters a credit card, and hits "Start subscription." This starts the 14-day trial. The card is on file but not yet charged.</td>
+        <td>GA4 <code>purchase_event</code> (will be renamed); Meta &amp; Google conversion event</td>
+      </tr>
+      <tr>
+        <td class="bold">Free Trial Converted (Paid Subscriber)</td>
+        <td>14 days after trial start, Vimeo charges the card server-side. Subscription state in Vimeo flips from "Trial" to "Enabled."</td>
+        <td>GA4 <code>free_trial_converted</code> event (built by Simon, live Feb 7, 2026)</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="note red"><strong>Critical:</strong> There are two events in GA4 with similar names. The wrong one was being optimized to in January 2026 — costing us a month of learning. Verify the event ID with Simon before any optimization change.</div>
+</div>
+
+<div class="section">
+  <h2>Conversion Rates We Track</h2>
+  <table>
+    <thead><tr><th>Metric</th><th>What it tells us</th><th>Known baseline (Feb–Mar 2026)</th></tr></thead>
+    <tbody>
+      <tr><td class="bold">Site-to-Checkout CVR</td><td>Visit → Reached Checkout. <strong>The current bottleneck.</strong></td><td>2–4% sitewide; varies by landing page (e.g. <code>/live/</code> and <code>/classes/</code> convert much better than the homepage)</td></tr>
+      <tr><td class="bold">Trial Start CVR</td><td>Reached Checkout → Free Trial. Already-warm users finishing signup.</td><td>~50% on web (Simon's read). Higher than expected because credit-card-required filters intent up-funnel.</td></tr>
+      <tr><td class="bold">Trial-to-Paid CVR</td><td>Free Trial → Paid Subscriber after the 14-day charge. <strong>This is healthy.</strong></td><td>47–85% week-over-week. Once someone trials, more than half pay.</td></tr>
+      <tr><td class="bold">Site-to-Paid (Blended)</td><td>The full funnel CVR. Channel-agnostic.</td><td>~0.09% sitewide currently. Healthy benchmark for a card-required free-trial product is 2–5%.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Platform &amp; Tracking Terms</h2>
+  <table>
+    <tbody>
+      <tr><td class="bold">Vimeo OTT</td><td>The platform powering web subscriptions and TV apps. Source of truth for subscription state.</td></tr>
+      <tr><td class="bold">VidApp</td><td>Vendor running the iOS and Android native apps. Their dashboard reports app-only subs.</td></tr>
+      <tr><td class="bold">API Platform (in Vimeo)</td><td>How mobile-app signups show up in the Vimeo Subscribers report. Distinct from "Web."</td></tr>
+      <tr><td class="bold">Vimeo Subscribers report — Total</td><td>Active trials (or active subs) on a given day. Goes up by new signups, down by trial ends / cancellations / expirations.</td></tr>
+      <tr><td class="bold">Vimeo Subscribers report — Gained</td><td>New trials (or new subs) started on a given day. This is what you want when counting daily acquisition.</td></tr>
+      <tr><td class="bold">Optum (Optum Fitness)</td><td>B2B partnership delivering subscribers through their own flow at <code>/optum-fitness-offering/</code>. Must be filtered out when computing paid-funnel CVR.</td></tr>
+      <tr><td class="bold">Segment</td><td>The CDP. Was paying for it but not using it under previous regime; now active. Sits between the site and downstream destinations.</td></tr>
+      <tr><td class="bold">GTM (Google Tag Manager)</td><td>Where the tracking rules are configured. Trust the trigger logic before trusting the numbers.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Platform Concepts</h2>
+  <table>
+    <tbody>
+      <tr><td class="bold">Andromeda</td><td>Meta's algorithm update (rolled out 2024–2025) that shifted Meta from audience-driven targeting to creative-driven targeting. Plain English: stop fiddling with interest knobs, invest in distinctly different creative concepts. The algorithm finds the audience.</td></tr>
+      <tr><td class="bold">Performance Max (PMax)</td><td>Google's cross-inventory automated campaign type. Leans on Search and Display; has a video component. Useful as additive volume, not the lead channel.</td></tr>
+      <tr><td class="bold">Demand Gen</td><td>Google's YouTube/Discover-first campaign type. Where we'd push if we have strong video and want to expand beyond search intent.</td></tr>
+      <tr><td class="bold">14-day attribution lag</td><td>The unavoidable delay between trial start and paid conversion. Affects how fast we can scale: any change made today won't show paid-conversion truth for two weeks.</td></tr>
+      <tr><td class="bold">"Free trial" CVR vs "Paid sub" CVR</td><td>Two different optimization targets. We optimize ad delivery to free trial (enough volume to learn). We measure success on paid sub (the actual revenue event).</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>Dashboards &amp; Reports</h2>
+  <table>
+    <tbody>
+      <tr>
+        <td class="bold">Lovable BI Dashboard</td>
+        <td><a href="https://yogaworks-bi-dashboard.lovable.app/" target="_blank">yogaworks-bi-dashboard.lovable.app</a> — Simon's latest BI surface. Two working dashboards live, more on the way. This is the current go-to.</td>
+      </tr>
+      <tr>
+        <td class="bold">Hex Funnel Dashboard</td>
+        <td>Earlier dashboard from Simon showing funnel CVRs, total subscribers/free trials, top converting landing pages and paths. Still useful for landing-page testing analysis.</td>
+      </tr>
+      <tr>
+        <td class="bold">GA4 Funnel Exploration ("User Journey to Checkout &amp; Trial")</td>
+        <td>Three tabs: All Users / Paid Only / Organic Search. Updates daily. Use to see step-by-step abandonment with page-path segmentation (which is how we exclude Optum).</td>
+      </tr>
+      <tr>
+        <td class="bold">Weekly Funnel Report (Google Sheet)</td>
+        <td>Jackie maintains weekly. Covers site visitors → paid conversions back to Dec 1, 2025. Rolls forward each Monday. Combines GA4 + Vimeo OTT so paid sub counts are visible.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>What GA4 Cannot Tell Us</h2>
+  <ul>
+    <li><strong>Direct channel-to-paid-subscriber view.</strong> GA4 can show free trials by channel and total paid subs, but cannot link a paid sub back to the originating ad click because the conversion happens server-side in Vimeo on day 14. We measure paid sub efficacy <em>within</em> each ad platform instead.</li>
+    <li><strong>Accurate Meta attribution.</strong> GA4 under-reports paid social by 40–60% due to iOS 14+ ATT and ad blockers. Use Meta Ads Manager as the source of truth for Meta performance, not GA4.</li>
+    <li><strong>Mobile-app signups.</strong> Native apps don't fire web GA4 events. Mobile data lives in VidApp and the Vimeo API Platform breakdown.</li>
+  </ul>
+</div>
+
+<script src="../layout.js"></script>
+<script>initLayout('metrics');</script>
+</body>
+</html>

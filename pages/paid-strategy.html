@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paid Media Strategy — YogaWorks Playbook</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<div class="page-header">
+  <h1>Paid Media Strategy</h1>
+  <p class="page-desc">Channel philosophy, optimization target, and audience &amp; creative principles. The "why" behind what we run.</p>
+</div>
+
+<div class="section">
+  <h2>The Core Optimization Target</h2>
+  <p><strong>Optimize ad delivery to Free Trial. Measure success on Paid Subscriber.</strong> Trial volume gives the algorithms enough learning density to find good audiences. Paid sub is the only metric that matters for the business. The two are kept distinct on purpose — optimizing to a 14-day-lagged paid event would starve the algorithms of signal.</p>
+  <div class="note warn">We do <strong>not</strong> run traffic or awareness-objective campaigns. Meta's broader objectives send junk traffic that doesn't help us. Free Trial is shallow enough as a conversion to learn on, and meaningful enough that it correlates with revenue.</div>
+</div>
+
+<div class="section">
+  <h2>Channel Mix Philosophy</h2>
+
+  <div class="bucket-grid">
+    <div class="bucket-card">
+      <h4>Google Search — Load-bearing</h4>
+      <div class="strategy">Highest-intent, cleanest attribution, easiest to scale on signal. Non-brand focus. Brand campaigns exist only to defend against competitors bidding on our terms — we don't credit brand search for incremental volume.</div>
+    </div>
+    <div class="bucket-card">
+      <h4>Meta — Load-bearing (post-relaunch)</h4>
+      <div class="strategy">Where scale comes from. Requires distinctly different creative concepts (Andromeda finds the audience, not interest targeting). Static is the floor; video is the unlock for a streaming product. Pre-relaunch is paused.</div>
+    </div>
+    <div class="bucket-card">
+      <h4>Performance Max — Additive</h4>
+      <div class="strategy">Useful as incremental volume across Search + Display + a video component. Mixed bag on new-customer incrementality across clients. Keep budget proportionate; don't lead with it.</div>
+    </div>
+    <div class="bucket-card">
+      <h4>YouTube — North Star</h4>
+      <div class="strategy">Yoga-interested audiences over-index here. Expensive — only worth opening up once Meta and Search are scaling and the unit economics support the CPM. The video creative we'd want for Meta is also the asset that unlocks YouTube.</div>
+    </div>
+    <div class="bucket-card">
+      <h4>TikTok — Organic only</h4>
+      <div class="strategy">Don't run TikTok paid for this audience right now. It has a halo effect when treated as an organic channel — useful for content, not media buying.</div>
+    </div>
+    <div class="bucket-card">
+      <h4>Google App campaigns — Out of scope</h4>
+      <div class="strategy">Mobile-app signups are &lt;5% of total. Not worth the additional tracking complexity until the web experience is fully optimized.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>How We Sequence Spend</h2>
+  <p>For a subscription product with a 14-day attribution lag and a credit-card-required trial, the right cadence is a gradual ramp tied to validation gates, not a hard go-live:</p>
+  <ol>
+    <li><strong>Test traffic phase</strong> — small spend on Google Search before any major launch, to verify Free Trial + Paid Sub events fire end-to-end in live conditions. The 14-day lag means we need to start this <em>before</em> the official launch date.</li>
+    <li><strong>Steady-state phase</strong> — search at full coverage, Meta launching in parallel once tracking and creative are validated. Don't move the ratio yet; let the algorithms learn.</li>
+    <li><strong>Scaling phase</strong> — only after 14-day paid-sub data confirms the trial-to-paid rate holds at higher trial volumes. Then expand Meta, layer PMax, eventually open YouTube.</li>
+  </ol>
+</div>
+
+<div class="section">
+  <h2>Audience Targeting</h2>
+
+  <p>Anchored in <strong>Nora</strong> (see <a href="persona.html">Persona</a>). One persona, two chapters. The targeting parameters below are how Nora translates into platform knobs.</p>
+
+  <h3>Demographic Parameters (Both Platforms)</h3>
+  <table>
+    <tbody>
+      <tr><td class="bold">Age</td><td>32–52. Hard cap on the bottom: 32. Anything younger is anti-persona per Pact (the "wellness performer"). Older inclusion fine where it fits the longevity register, but the editorial range is 32–50.</td></tr>
+      <tr><td class="bold">Gender</td><td>Open both. Female lead (Ch1 + Ch2 are both female-led), but Ch2 has notable male expansion — men responding to high-stakes resets (health, career, identity). Don't gender-gate at the platform; let creative casting and copy carry the skew.</td></tr>
+      <tr><td class="bold">Household income</td><td>$100K+ as a targeting <em>suggestion</em>, not a hard filter. On Meta: "Top household income" audience suggestion. On Google: HHI-correlated affinity audiences and in-market signals.</td></tr>
+      <tr><td class="bold">Geography</td><td>US nationwide with bid uplift / campaign-level concentration in Pact-named wellness markets: Dallas, Austin, Denver, Scottsdale, Nashville, Boulder, Charlotte, coastal California. Tier 2 Sun Belt + Mountain West reinforced for Ch2 reset moments.</td></tr>
+      <tr><td class="bold">Education / Occupation</td><td>Bachelor's+, mid-to-senior professional or independent. Treated as audience suggestion / in-market signal, not filter.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Meta</h3>
+  <p>Broad targeting first within the demographic frame above. Creative is the targeting lever in the Andromeda era — the audience knobs Meta still gives us are coarse and over-tuning hurts performance. Per Lydia's direction: we are <em>not</em> retargeting legacy YogaWorks customers. Retargeting buckets are built from <em>net-new</em> site visitors after launch.</p>
+  <p><strong>Anti-persona is held through creative, not targeting.</strong> Meta cannot directly exclude "wellness performers" — but on-brand creative (calm, editorial, no hype) self-deselects the wrong audience. The age floor of 32 is the one hard guardrail.</p>
+
+  <h3>Google</h3>
+  <p>Google retains real audience targeting. PMax in particular benefits from custom audiences built on URL/app/keyword signals. The persona-aligned audiences below reverse-engineer Nora into Google audience definitions (see Custom Audiences section in the live brief for the specific URL/app/keyword lists).</p>
+
+  <h3>Seasonality and Spend Concentration</h3>
+  <p>Per Pact's high-intent windows for Nora:</p>
+  <ul>
+    <li><strong>January</strong> — strongest acquisition month. Annual reset. Concentrate spend.</li>
+    <li><strong>September</strong> — back-to-routine. Concentrate spend.</li>
+    <li><strong>Post-vacation / post-holiday / post-summer</strong> — Ch2-dominant. Reset messaging weighted heavier.</li>
+    <li><strong>Sunday evenings + mid-week mornings/evenings</strong> — dayparting opportunities within campaigns.</li>
+    <li><strong>Deep summer + holiday season</strong> — quieter. Ch1 will lapse if pushed. Reduce paid pressure.</li>
+  </ul>
+  <p>The June 15 relaunch falls between primary acquisition peaks. Treat it as a learning window — get the engine validated and steady before September's volume surge.</p>
+
+  <h3>Lookalikes</h3>
+  <p>Lookalikes off legacy customers are off the table per Lydia. Once 30 days of net-new conversion data accumulates post-launch, we can revisit lookalikes off recent trial converters and high-engagement net-new visitors.</p>
+</div>
+
+<div class="section">
+  <h2>Keyword Strategy (Google Search)</h2>
+  <ul>
+    <li><strong>Non-brand is the volume driver.</strong> Search terms like "yoga online," "yoga streaming online," "live online yoga," and modality-specific terms (Chair / Gentle / beginner) have been the cleanest converters historically.</li>
+    <li><strong>Exclude "free yoga" queries.</strong> Tested and pruned in late February — these clicks don't convert because the user is looking for free, not a card-required trial.</li>
+    <li><strong>Brand is a defense play, not a growth lever.</strong> Bid to defend against competitor poaching on YW brand terms; don't take credit for those conversions as incremental.</li>
+    <li><strong>Landing page mapping matters.</strong> Match the search term to the landing page (live yoga query → <code>/live/</code>; class-type query → <code>/classes/</code>). These page-specific landings have converted materially better than the homepage.</li>
+  </ul>
+</div>
+
+<div class="section">
+  <h2>The 14-Day Decision Window</h2>
+  <p>Every paid decision is filtered through "what does this look like in 14 days." Concretely:</p>
+  <ul>
+    <li>A campaign with lots of trials and no paid subs in the first two weeks is normal — wait.</li>
+    <li>A campaign with trials and clear sub conversions at day 14 is the signal to scale, not before.</li>
+    <li>"Killing" an ad on day 5 because paid subs are zero is wrong; wait the window.</li>
+    <li>Weekly client reports should always note the lag and what's still incubating.</li>
+  </ul>
+</div>
+
+<script src="../layout.js"></script>
+<script>initLayout('paid-strategy');</script>
+</body>
+</html>
